@@ -28,16 +28,19 @@
         <button type="submit">Register</button>
       </form>
 
-      <p id="message" style="color: green; font-weight: bold"></p>
+      <p id="message" role="status"></p>
 
-      <p>Already have an account? <a href="login.html">Login here</a></p>
+      <p>
+        Already have an account?
+        <a href="login.html">Login here</a>
+      </p>
     </main>
 
     <script>
       const registerForm = document.getElementById("register-form");
       const messageEl = document.getElementById("message");
 
-      registerForm.addEventListener("submit", function (event) {
+      registerForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
         if (!registerForm.checkValidity()) {
@@ -46,7 +49,10 @@
         }
 
         const username = document.getElementById("username").value.trim();
-        messageEl.textContent = `Registration successful! Welcome, ${username}. Your account has been created.`;
+
+        messageEl.textContent =
+          Registration form submitted successfully. Welcome, ${username}! (Demo only — no account was saved.);
+
         registerForm.reset();
       });
     </script>
