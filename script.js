@@ -1,6 +1,13 @@
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
+// Support tasks saved before the completion feature was added
+tasks.forEach((task) => {
+    if (task.completed === undefined) {
+        task.completed = false;
+    }
+});
+
 const taskForm = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");
 
@@ -9,7 +16,7 @@ function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// Display tasks
+// Display all tasks
 function displayTasks() {
     taskList.innerHTML = "";
 
@@ -17,14 +24,24 @@ function displayTasks() {
         const div = document.createElement("div");
         div.className = "task";
 
+        // Task title
         const title = document.createElement("h3");
         title.textContent = task.title;
 
+        // Task description
         const description = document.createElement("p");
         description.textContent = task.description;
 
+        // Task deadline
         const deadline = document.createElement("p");
-        deadline.textContent = "Deadline: " + (task.deadline || "Not set");
+        deadline.textContent =
+            "Deadline: " + (task.deadline || "Not set");
+
+        // Show completion status
+        const status = document.createElement("p");
+        status.textContent = task.completed
+            ? "Status: Completed"
+            : "Status: Pending";
 
         // Edit button
         const editButton = document.createElement("button");
@@ -35,11 +52,12 @@ function displayTasks() {
             editTask(task.id);
         });
 
-        // Update deadline button
+        // Update deadline input
         const deadlineInput = document.createElement("input");
         deadlineInput.type = "date";
         deadlineInput.value = task.deadline || "";
 
+        // Update deadline button
         const updateButton = document.createElement("button");
         updateButton.textContent = "Update Deadline";
         updateButton.type = "button";
@@ -51,38 +69,62 @@ function displayTasks() {
             }
 
             task.deadline = deadlineInput.value;
+
             saveTasks();
             displayTasks();
 
             alert("Deadline updated successfully!");
         });
 
+        // Mark as completed button
+        const completeButton = document.createElement("button");
+        completeButton.textContent = task.completed
+            ? "Completed"
+            : "Mark as Completed";
+
+        completeButton.type = "button";
+        completeButton.disabled = task.completed;
+
+        completeButton.addEventListener("click", function() {
+            task.completed = true;
+
+            saveTasks();
+            displayTasks();
+
+            alert("Task marked as completed!");
+        });
+
+        // Add all elements to the task
         div.append(
             title,
             description,
             deadline,
+            status,
             editButton,
             deadlineInput,
-            updateButton
+            updateButton,
+            completeButton
         );
 
         taskList.appendChild(div);
     });
 }
 
-// Edit task
+// Edit existing task
 function editTask(id) {
     const task = tasks.find((task) => task.id === id);
 
     if (!task) return;
 
     const newTitle = prompt("Enter new task title:", task.title);
+
     if (newTitle === null) return;
 
     const newDescription = prompt(
         "Enter new description:",
         task.description
     );
+
     if (newDescription === null) return;
 
     if (newTitle.trim() === "") {
@@ -121,7 +163,8 @@ taskForm.addEventListener("submit", function(event) {
         id: Date.now(),
         title: title,
         description: description,
-        deadline: deadline
+        deadline: deadline,
+        completed: false
     };
 
     tasks.push(newTask);
@@ -132,5 +175,5 @@ taskForm.addEventListener("submit", function(event) {
     taskForm.reset();
 });
 
-// Show saved tasks when page opens
+// Display saved tasks when the page loads
 displayTasks();
