@@ -24,9 +24,54 @@ function displayTasks() {
         const deadline = document.createElement("p");
         deadline.textContent = "Deadline: " + task.deadline;
 
-        div.append(title, description, deadline);
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", function() {
+            editTask(task.id);
+        });
+
+        div.append(title, description, deadline, editButton);
         taskList.appendChild(div);
     });
+}
+
+function editTask(id) {
+    const task = tasks.find((task) => task.id === id);
+
+    if (!task) return;
+
+    const newTitle = prompt("Enter new task title:", task.title);
+
+    if (newTitle === null) return;
+
+    const newDescription = prompt(
+        "Enter new description:",
+        task.description
+    );
+
+    if (newDescription === null) return;
+
+    const newDeadline = prompt(
+        "Enter new deadline:",
+        task.deadline
+    );
+
+    if (newDeadline === null) return;
+
+    if (newTitle.trim() === "") {
+        alert("Task title cannot be empty.");
+        return;
+    }
+
+    task.title = newTitle.trim();
+    task.description = newDescription;
+    task.deadline = newDeadline;
+
+    saveTasks();
+    displayTasks();
+
+    alert("Task updated successfully!");
 }
 
 taskForm.addEventListener("submit", function(event) {
@@ -35,6 +80,11 @@ taskForm.addEventListener("submit", function(event) {
     const title = document.getElementById("taskTitle").value.trim();
     const description = document.getElementById("taskDescription").value;
     const deadline = document.getElementById("taskDeadline").value;
+
+    if (title === "") {
+        alert("Please enter a task title.");
+        return;
+    }
 
     const newTask = {
         id: Date.now(),
