@@ -1,7 +1,7 @@
 
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-// Support tasks saved before the completion feature was added
+// Add completion status to older saved tasks
 tasks.forEach((task) => {
     if (task.completed === undefined) {
         task.completed = false;
@@ -37,13 +37,13 @@ function displayTasks() {
         deadline.textContent =
             "Deadline: " + (task.deadline || "Not set");
 
-        // Show completion status
+        // Task status
         const status = document.createElement("p");
         status.textContent = task.completed
             ? "Status: Completed"
             : "Status: Pending";
 
-        // Edit button
+        // Edit task button
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.type = "button";
@@ -52,7 +52,7 @@ function displayTasks() {
             editTask(task.id);
         });
 
-        // Update deadline input
+        // Deadline input
         const deadlineInput = document.createElement("input");
         deadlineInput.type = "date";
         deadlineInput.value = task.deadline || "";
@@ -76,7 +76,7 @@ function displayTasks() {
             alert("Deadline updated successfully!");
         });
 
-        // Mark as completed button
+        // Mark task as completed button
         const completeButton = document.createElement("button");
         completeButton.textContent = task.completed
             ? "Completed"
@@ -94,7 +94,7 @@ function displayTasks() {
             alert("Task marked as completed!");
         });
 
-        // Add all elements to the task
+        // Add elements to task container
         div.append(
             title,
             description,
@@ -175,5 +175,5 @@ taskForm.addEventListener("submit", function(event) {
     taskForm.reset();
 });
 
-// Display saved tasks when the page loads
+// Display saved tasks when page loads
 displayTasks();
