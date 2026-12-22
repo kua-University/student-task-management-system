@@ -1,15 +1,15 @@
 
-let tasks = JSON.parse(localStorage.getItem("tasks") || "[]");
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 const taskForm = document.getElementById("taskForm");
 const taskList = document.getElementById("taskList");
 
-// Save tasks
+// Save tasks to local storage
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// Display tasks
+// Display all tasks
 function displayTasks() {
     taskList.innerHTML = "";
 
@@ -17,16 +17,54 @@ function displayTasks() {
         const div = document.createElement("div");
         div.className = "task";
 
+        // Task title
         const title = document.createElement("h3");
         title.textContent = task.title;
 
+        // Task description
         const description = document.createElement("p");
         description.textContent = task.description;
 
+        // Task deadline
         const deadline = document.createElement("p");
         deadline.textContent = "Deadline: " + (task.deadline || "Not set");
 
-        // Input for setting or changing deadline
+        // Edit task button
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.type = "button";
+
+        editButton.addEventListener("click", function() {
+            const newTitle = prompt("Enter new task title:", task.title);
+
+            if (newTitle === null) {
+                return;
+            }
+
+            if (newTitle.trim() === "") {
+                alert("Task title cannot be empty.");
+                return;
+            }
+
+            const newDescription = prompt(
+                "Enter new task description:",
+                task.description
+            );
+
+            if (newDescription === null) {
+                return;
+            }
+
+            task.title = newTitle.trim();
+            task.description = newDescription;
+
+            saveTasks();
+            displayTasks();
+
+            alert("Task updated successfully!");
+        });
+
+        // Deadline input
         const deadlineInput = document.createElement("input");
         deadlineInput.type = "date";
         deadlineInput.value = task.deadline || "";
@@ -52,10 +90,12 @@ function displayTasks() {
             alert("Task deadline updated successfully!");
         });
 
+        // Add elements to task container
         div.append(
             title,
             description,
             deadline,
+            editButton,
             deadlineInput,
             updateButton
         );
@@ -92,5 +132,5 @@ taskForm.addEventListener("submit", function(event) {
     taskForm.reset();
 });
 
-// Display tasks when page loads
+// Display tasks when the page loads
 displayTasks();
