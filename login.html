@@ -1,49 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
 </head>
 <body>
-  <main>
-    <h1>User Login</h1>
+    <main>
+        <h1>User Login</h1>
 
-    <form id="login-form">
-      <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" required />
-      </div>
+        <form id="login-form">
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
 
-      <div>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required />
-      </div>
+            <div>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
 
-      <button type="submit">Login</button>
-    </form>
+            <button type="submit">Login</button>
+        </form>
 
-    <p id="message" style="color: green; font-weight: bold;"></p>
+        <p id="message" role="status"></p>
 
-    <p>Don't have an account? <a href="register.html">Create one here</a></p>
-  </main>
+        <p>Don't have an account?
+            <a href="register.html">Create one here</a>
+        </p>
+    </main>
 
-  <script>
-    const loginForm = document.getElementById('login-form');
-    const messageEl = document.getElementById('message');
+    <script>
+        const loginForm = document.getElementById("login-form");
+        const messageEl = document.getElementById("message");
 
-    loginForm.addEventListener('submit', function (event) {
-      event.preventDefault();
+        loginForm.addEventListener("submit", function(event) {
+            event.preventDefault();
 
-      if (!loginForm.checkValidity()) {
-        loginForm.reportValidity();
-        return;
-      }
+            if (!loginForm.checkValidity()) {
+                loginForm.reportValidity();
+                return;
+            }
 
-      const email = document.getElementById('email').value.trim();
-      messageEl.textContent = `Login successful! Welcome back, ${email}.`;
-      loginForm.reset();
-    });
-  </script>
+            const email = document.getElementById("email").value.trim();
+
+            messageEl.textContent =
+                `Login form submitted successfully. Welcome back, ${email}. (Demo only — credentials were not verified.)`;
+
+            loginForm.reset();
+        });
+    </script>
 </body>
 </html>
