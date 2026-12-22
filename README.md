@@ -21,8 +21,8 @@ To develop a simple and user-friendly task management system that helps students
 - Member 3: @arz-19
 
 ### Development Team 2
-- Member 4: @biniyam-melesse
-- Member 5: @bekri-source
+- Member 4: @biniyammelesse728-pixel
+- Member 5: @Bekri-source
 
 ## 4. Main Features
 
